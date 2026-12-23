@@ -8,33 +8,51 @@
     width:75vw;
 }
 
-#selected-area {
-    display:flex;
-
-    flex-direction:column;
-
-    justify-content:center;
-
-    padding:8px;
-    margin-top: 8px;
-
-    border: 1px solid var(--eletric-blue);
-    border-radius: 4px;
+#popup-background {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    z-index: 1000;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
 }
 
-    #area-info-title{
-        text-align:center;
+    #selected-area {
+        display:flex;
+
+        flex-direction:column;
+
+        justify-content:center;
+
+        width:75%;
+
+        padding:8px;
+        margin-top: 8px;
+
+        border: 1px solid var(--eletric-blue);
+        border-radius: 4px;
+
+        background-color: var(--gunmetal);
     }
 
-    #selected-area p{
-        text-align:center;
-    }
+        #area-info-title{
+            text-align:center;
+        }
 
-    #selected-area button{
-        width:100%;
+        #selected-area p{
+            text-align:center;
+        }
 
-        margin-top:8px;
-    }
+        #selected-area button{
+            width:100%;
+
+            margin-top:8px;
+        }
 
 .select-area-button {
     margin-top:8px;

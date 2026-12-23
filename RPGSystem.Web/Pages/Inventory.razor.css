@@ -41,23 +41,34 @@
     margin-top: 8px;
 }
 
-#item-stats {
-    display:flex;
-
-    flex-direction:column;
-
-    justify-content:center;
-
-    margin-top:8px;
-
-    border:1px solid var(--eletric-blue);
-    border-radius:4px;
+#popup-background {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    z-index: 1000;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.8);
 }
+    #item-stats {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        width: 75%;
+        margin-top: 8px;
+        border: 1px solid var(--eletric-blue);
+        border-radius: 4px;
+        background-color: var(--gunmetal);
+    }
 
-#item-stats > p {
-    text-align:center;
-    margin: 0px 0px 16px 0px;
-}
+        #item-stats > p {
+            text-align:center;
+            margin: 0px 0px 16px 0px;
+        }
 
 .item-usage {
     align-self:center;

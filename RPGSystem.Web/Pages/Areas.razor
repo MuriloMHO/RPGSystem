@@ -30,14 +30,18 @@
             @if (selectedArea != null &&
             area == selectedArea)
             {
-                <div id="selected-area">
-                    <h1 id="area-info-title">Area Info</h1>
+                <div id="popup-background">
+                    <div id="selected-area">
+                        <h1 id="area-info-title">Area Info</h1>
 
-                    <p>Required Level: @selectedArea.RequiredLevel</p>
+                        <p>@area.Name</p>
 
-                    <button disabled="@(selectedArea == null)" @onclick="() => SelectArea(null)">Clear Selection</button>
+                        <p>Required Level: @selectedArea.RequiredLevel</p>
 
-                    <button disabled="@(selectedArea == null || CurrentSession?.CurrentGame == null)" @onclick="BeginEncounter">Begin Encounter</button>
+                        <button disabled="@(selectedArea == null)" @onclick="() => SelectArea(null)">Clear Selection</button>
+
+                        <button disabled="@(selectedArea == null || CurrentSession?.CurrentGame == null)" @onclick="BeginEncounter">Begin Encounter</button>
+                    </div>
                 </div>
 
                 @if (CurrentSession?.CurrentGame?.CurrentEncounter?.Area != null &&

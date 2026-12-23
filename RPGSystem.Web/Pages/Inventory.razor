@@ -42,26 +42,31 @@
             @if (selectedItem != null &&
             selectedItem == item)
             {
-                <div id="item-stats">
-                    <h1 class="inventory-title">
-                        Item Info
-                    </h1>
-                    @if (selectedItem is Elixir)
-                    {
-                        <p>Effect: Restores HP to maximum.</p>
-                    }
-                    else if (selectedItem is IItemHealAble)
-                    {
-                        <p>Effect: Restores @selectedItem.Value HP.</p>
-                    }
-                    else if (selectedItem is IItemDamageAble)
-                    {
-                        <p>Effect: Deals @selectedItem.Value damage.</p>
-                    }
+                <div id="popup-background">
+                    <div id="item-stats">
+                        <h1 class="inventory-title">
+                            Item Info
+                        </h1>
 
-                    <button disabled="@(selectedItem == null)" @onclick="() => Select(null)" class="item-usage">Clear Selection</button>
+                        <p>@item.Name</p>
 
-                    <button disabled="@(!canBeUsed)" @onclick="UseItemInventory" class="item-usage">Use Item</button>
+                        @if (selectedItem is Elixir)
+                        {
+                            <p>Effect: Restores HP to maximum.</p>
+                        }
+                        else if (selectedItem is IItemHealAble)
+                        {
+                            <p>Effect: Restores @selectedItem.Value HP.</p>
+                        }
+                        else if (selectedItem is IItemDamageAble)
+                        {
+                            <p>Effect: Deals @selectedItem.Value damage.</p>
+                        }
+
+                        <button disabled="@(selectedItem == null)" @onclick="() => Select(null)" class="item-usage">Clear Selection</button>
+
+                        <button disabled="@(!canBeUsed)" @onclick="UseItemInventory" class="item-usage">Use Item</button>
+                    </div>
                 </div>
             }
         }
