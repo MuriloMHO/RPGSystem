@@ -6,23 +6,28 @@
 
 <div id="inventory-container">
 
-    @if (CurrentSession?.CurrentGame?.Player != null)
+    @if (CurrentSession?.CurrentGame is { } game && game.Player != null)
     {
-        <a href="mainmenu">Main Menu</a>
+        @if (game.CurrentEncounter?.Status != null && 
+        (game.CurrentEncounter.Status != Coordinators.EncounterStatus.Active ||
+        game.CurrentEncounter.Status != Coordinators.EncounterStatus.Victory))
+        {
+            <a href="mainmenu">Main Menu</a>    
+        }
 
-        @if (CurrentSession.CurrentGame?.CurrentEncounter != null &&
-            (CurrentSession.CurrentGame.CurrentEncounter.Status == Coordinators.EncounterStatus.Active ||
-            CurrentSession.CurrentGame.CurrentEncounter.Status == Coordinators.EncounterStatus.Victory))
+        @if (game.CurrentEncounter != null &&
+            (game.CurrentEncounter.Status == Coordinators.EncounterStatus.Active ||
+            game.CurrentEncounter.Status == Coordinators.EncounterStatus.Victory))
         {
             <a href="encounter">View Encounter</a>
         }
 
         <div id="character-profile">
-            <img src="@CreatePath.CreateCharacterPath(CurrentSession.CurrentGame.Player)" id="stats-img" />
+            <img src="@CreatePath.CreateCharacterPath(game.Player)" id="stats-img" />
             <div id="character-stats">
-                <p>Name: @CurrentSession.CurrentGame.Player.Name</p>
-                <p>Level: @CurrentSession.CurrentGame.Player.Level</p>
-                <p>HP: @CurrentSession.CurrentGame.Player.Health/@CurrentSession.CurrentGame.Player.MaxHealth</p>
+                <p>Name: @game.Player.Name</p>
+                <p>Level: @game.Player.Level</p>
+                <p>HP: @game.Player.Health/@game.Player.MaxHealth</p>
             </div>
         </div>
 
@@ -55,15 +60,14 @@
 
         }
 
-        @foreach (Item item in CurrentSession.CurrentGame.Player.Inventory)
+        @foreach (Item item in game.Player.Inventory)
         {
             <button @onclick="() => Select(item)" class="items">
                 @item.Name
             </button>
         }
 
-        @if (CurrentSession.CurrentGame != null &&
-            CurrentSession.CurrentGame.Player.Inventory.Count < 1)
+        @if (game.Player.Inventory.Count < 1)
         {
             <p>Inventory is empty</p>
         }

@@ -32,7 +32,6 @@
                         <p>Gold: @CurrentSession.CurrentGame.Player.Gold</p>
                     </div>
 
-
                     <div id="battle-log">
                     </div>
 
@@ -43,7 +42,6 @@
                         <button disabled="@(CurrentSession.CurrentGame.CurrentEncounter.Status != Coordinators.EncounterStatus.Active)" @onclick="EncounterFlee" class="action-button">Flee</button>
                     </div>
                 </div>
-                
 
                 @if (CurrentSession.CurrentGame.CurrentEncounter.Status == Coordinators.EncounterStatus.Victory)
                 {

@@ -1,4 +1,4 @@
-/* CSS for Home component */
+/* CSS for Home components */
 
 #character-selection-container {
     display: flex;
@@ -19,6 +19,7 @@
 
 .character-selection-button {
     display: flex;
+    position: relative;
 
     align-items: center;
     justify-content: center;
@@ -30,6 +31,12 @@
 
     border: 1px solid var(--eletric-blue);
     border-radius: 4px;
+}
+
+.character-selection-button:focus {
+    animation-name: characterSelectionAnimation;
+    animation-duration: 3s;
+    animation-iteration-count: infinite;
 }
 
 .character-selection-img {

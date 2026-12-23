@@ -20,44 +20,52 @@
             </div>
         </div>
 
-        @if (selectedArea != null)
-        {
-            <div id="selected-area">
-                <h1 id="area-info-title">Area Info</h1>
-
-                <p>@selectedArea.Name</p>
-
-                <p>Required Level: @selectedArea.RequiredLevel</p>
-
-                <button disabled="@(selectedArea == null)" @onclick="() => SelectArea(null)">Clear Selection</button>
-
-                <button disabled="@(selectedArea == null || CurrentSession.CurrentGame == null)" @onclick="BeginEncounter">Begin Encounter</button>
-            </div>
-        }
-
         @foreach (Area area in areas)
         {
-            <button @onclick="() => SelectArea(area)" class="select-area-button">
+            <button @onclick="() => ButtonFunctionality(area)" class="select-area-button">
                 <p>@area.Name</p>
                 <img src="@CreatePath.CreateAreaPath(area)" class="area-selection-img"/>
             </button>
+
+            @if (selectedArea != null &&
+            area == selectedArea)
+            {
+                <div id="selected-area">
+                    <h1 id="area-info-title">Area Info</h1>
+
+                    <p>@selectedArea.Name</p>
+
+                    <p>Required Level: @selectedArea.RequiredLevel</p>
+
+                    <button disabled="@(selectedArea == null)" @onclick="() => SelectArea(null)">Clear Selection</button>
+
+                    <button disabled="@(selectedArea == null || CurrentSession?.CurrentGame == null)" @onclick="BeginEncounter">Begin Encounter</button>
+                </div>
+
+                @if (CurrentSession?.CurrentGame?.CurrentEncounter?.Area != null &&
+                CurrentSession.CurrentGame.CurrentEncounter.Status == Coordinators.EncounterStatus.Active)
+                {
+                    Navigation.NavigateTo("encounter");
+                }
+                else if (encounterStarted == false)
+                {
+                    <p>Could not Start an Encounter</p>
+                }
+            }
         }
 
-        @if (CurrentSession?.CurrentGame?.CurrentEncounter?.Area != null &&
-            CurrentSession.CurrentGame.CurrentEncounter.Status == Coordinators.EncounterStatus.Active)
-        {
-            Navigation.NavigateTo("encounter");
-        }
-        else if (encounterStarted == false)
-        {
-            <p>Could not Start an Encounter</p>
-        }
     }
     else
     {
         <p>No active game found</p>
     }
 </div>
+
+@if (CurrentSession?.CurrentGame?.CurrentEncounter?.Status is { } activeEncounter &&
+activeEncounter == Coordinators.EncounterStatus.Active)
+{
+    Navigation.NavigateTo("encounter");
+}
 
 @code{
     List<Area> areas = [
@@ -73,9 +81,20 @@
 
     bool? encounterStarted = null;
 
+    private void ButtonFunctionality(Area? area)
+    {
+        SelectArea(area);
+        ClearEncounterNotStarted();
+    }
+
     private void SelectArea(Area? area)
     {
         selectedArea = area;
+    }
+
+    private void ClearEncounterNotStarted()
+    {
+        encounterStarted = null;
     }
 
     private void BeginEncounter()

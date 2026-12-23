@@ -7,7 +7,7 @@
 @using RPGSystem.Characters.Players.PlayerClasses
 
 <div id="character-selection-container">
-    <input @bind="playerName" placeholder="Name*" id="name-input"/>
+    <input @bind="playerName" placeholder="Name*" id="name-input" required>
 
         <button @onclick="ChooseKnight" class="character-selection-button">
             Knight
@@ -18,19 +18,30 @@
             Archer
             <img src="@CreatePath.CreateCharacterPath(new Archer(""))" class="character-selection-img" />
         </button>
-        
 
         <button @onclick="ChooseMage" class="character-selection-button">
             Mage
             <img src="@CreatePath.CreateCharacterPath(new Mage(""))" class="character-selection-img" />
         </button>
-        
 
-    @if (CurrentSession.CurrentGame != null && CurrentSession.CurrentGame.Player.Name != null)
+    @if (CurrentSession.CurrentGame is { } Game && Game.Player.Name != null)
     {
         <a href="mainmenu" id="start">Start!</a>
     }
+
 </div>
+
+@if (CurrentSession?.CurrentGame?.CurrentEncounter?.Status is { } newGame && 
+(newGame != Coordinators.EncounterStatus.NotStarted ||
+newGame != Coordinators.EncounterStatus.Defeat))
+{
+    Navigation.NavigateTo("mainmenu");
+}
+else if (CurrentSession?.CurrentGame?.CurrentEncounter?.Status is { } activeEncounter &&
+activeEncounter == Coordinators.EncounterStatus.Active)
+{
+    Navigation.NavigateTo("encounter");
+}
 
 @code {
     string? playerName;

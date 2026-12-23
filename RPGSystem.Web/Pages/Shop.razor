@@ -1,6 +1,8 @@
 ﻿@page "/shop"
 
 @inject GameSessionState CurrentSession
+@inject NavigationManager Navigation
+
 @using RPGSystem.Items
 @using RPGSystem.Items.ItemTypes
 @using RPGSystem.Interfaces
@@ -66,6 +68,12 @@
         }
     }
 </div>
+
+@if (CurrentSession?.CurrentGame?.CurrentEncounter?.Status is { } activeEncounter &&
+activeEncounter == Coordinators.EncounterStatus.Active)
+{
+    Navigation.NavigateTo("encounter");
+}
 
 @code {
     Item? selectedItem;

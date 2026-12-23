@@ -1,6 +1,7 @@
 ﻿@page "/mainmenu"
 
 @inject GameSessionState CurrentSession
+@inject NavigationManager Navigation
 
 @if (CurrentSession.CurrentGame?.Player != null)
 {
@@ -26,4 +27,10 @@
 else
 {
     <p>No active game found.</p>
+}
+
+@if (CurrentSession?.CurrentGame?.CurrentEncounter?.Status is { } activeEncounter &&
+activeEncounter == Coordinators.EncounterStatus.Active)
+{
+    Navigation.NavigateTo("encounter");
 }
