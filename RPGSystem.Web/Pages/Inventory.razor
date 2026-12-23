@@ -63,9 +63,9 @@
                             <p>Effect: Deals @selectedItem.Value damage.</p>
                         }
 
-                        <button disabled="@(selectedItem == null)" @onclick="() => Select(null)" class="item-usage">Clear Selection</button>
+                        <button disabled="@(!canBeUsed)" @onclick="UseItemInventory" class="item-usage">Use Item!</button>
 
-                        <button disabled="@(!canBeUsed)" @onclick="UseItemInventory" class="item-usage">Use Item</button>
+                        <button disabled="@(selectedItem == null)" @onclick="() => Select(null)" class="item-usage">X</button>
                     </div>
                 </div>
             }
