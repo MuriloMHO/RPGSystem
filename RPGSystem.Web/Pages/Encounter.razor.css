@@ -116,14 +116,17 @@
         border-bottom:0px;
     }
 
-     #stats-display > p{
-         margin-top:4px;
-     }
+        #stats-display > p {
+             margin-top:4px;
+        }
 
     #battle-log {
         display:flex;
 
         flex:1;
+
+        align-items: center;
+        justify-content: center;
 
         padding:4px;
 
@@ -136,6 +139,7 @@
         flex-direction: column;
         flex:2;
         padding: 0px 8px 8px 8px;
+        margin-bottom: 8px;
         background-color: var(--gunmetal);
         border: 1px solid var(--eletric-blue);
         border-top: 0px;

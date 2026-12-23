@@ -25,46 +25,47 @@
             Shop
         </h1>
 
-        @if (selectedItem != null)
-        {
-            <div id="item-to-buy">
-                <h1 class="item-to-buy-title">
-                    Item Info
-                </h1>
-                <p>@selectedItem.Name</p>
-                @if (selectedItem is Elixir)
-                {
-                    <p>Effect: Restores HP to maximum.</p>
-                }
-                else if (selectedItem is IItemHealAble)
-                {
-                    <p>Effetc: Restores @selectedItem.Value HP.</p>
-                }
-                else if (selectedItem is IItemDamageAble)
-                {
-                    <p>Effetc: Deals @selectedItem.Value damage.</p>
-                }
-
-                <button disabled="@(selectedItem == null)" @onclick="() => Select(null)" class="item-to-buy-button">Clear Selection</button>
-
-                <button @onclick="BuyItem" class="item-to-buy-button">Buy Item</button>
-            
-                @if (selectedItem != null && bought == true)
-                {
-                    <p>Thanks for buying @selectedItem.Name.</p>
-                }
-                else if (bought == false)
-                {
-                    <p>Sorry, transaction failed</p>
-                }
-            </div>
-        }
-
         @foreach (Item item in CurrentSession.CurrentGame.ItemsToSell)
         {
             <button @onclick="() => Select(item)" class="items-available">
                 @item.Name
             </button>
+
+            @if (selectedItem != null &&
+            selectedItem == item)
+            {
+                <div id="item-to-buy">
+                    <h1 class="item-to-buy-title">
+                        Item Info
+                    </h1>
+
+                    @if (selectedItem is Elixir)
+                    {
+                        <p>Effect: Restores HP to maximum.</p>
+                    }
+                    else if (selectedItem is IItemHealAble)
+                    {
+                        <p>Effetc: Restores @selectedItem.Value HP.</p>
+                    }
+                    else if (selectedItem is IItemDamageAble)
+                    {
+                        <p>Effetc: Deals @selectedItem.Value damage.</p>
+                    }
+
+                    <button @onclick="() => Select(null)" class="item-to-buy-button">Clear Selection</button>
+
+                    <button @onclick="BuyItem" class="item-to-buy-button">Buy Item</button>
+            
+                    @if (selectedItem != null && bought == true)
+                    {
+                        <p>Thanks for buying @selectedItem.Name.</p>
+                    }
+                    else if (bought == false)
+                    {
+                        <p>Sorry, transaction failed</p>
+                    }
+                </div>
+            }
         }
     }
 </div>

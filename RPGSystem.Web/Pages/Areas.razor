@@ -33,8 +33,6 @@
                 <div id="selected-area">
                     <h1 id="area-info-title">Area Info</h1>
 
-                    <p>@selectedArea.Name</p>
-
                     <p>Required Level: @selectedArea.RequiredLevel</p>
 
                     <button disabled="@(selectedArea == null)" @onclick="() => SelectArea(null)">Clear Selection</button>
@@ -57,7 +55,7 @@
     }
     else
     {
-        <p>No active game found</p>
+        Navigation.NavigateTo("");
     }
 </div>
 

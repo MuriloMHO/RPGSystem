@@ -33,6 +33,10 @@
                     </div>
 
                     <div id="battle-log">
+                        @if (CurrentSession.CurrentGame.CurrentEncounter.Status == Coordinators.EncounterStatus.Victory)
+                        {
+                            <p>You won the battle!</p>
+                        }
                     </div>
 
                     <div id="actions">
@@ -45,7 +49,6 @@
 
                 @if (CurrentSession.CurrentGame.CurrentEncounter.Status == Coordinators.EncounterStatus.Victory)
                 {
-                    <p>You won the battle</p>
                     <a href="areas">Areas</a>
                 }
                 else if (CurrentSession.CurrentGame.CurrentEncounter.Status == Coordinators.EncounterStatus.Escaped)
@@ -69,7 +72,7 @@
     }
     else
     {
-        <p>No active game found</p>
+        Navigation.NavigateTo("");
     }
 </div>
 

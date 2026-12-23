@@ -33,38 +33,37 @@
 
         <h1 class="inventory-title">Inventory</h1>
 
-        @if (selectedItem != null)
-        {
-            <div id="item-stats">
-                <h1 class="inventory-title">
-                    Item Info
-                </h1>
-                <p>@selectedItem.Name</p>
-                @if (selectedItem is Elixir)
-                {
-                    <p>Effect: Restores HP to maximum.</p>
-                }
-                else if (selectedItem is IItemHealAble)
-                {
-                    <p>Effect: Restores @selectedItem.Value HP.</p>
-                }
-                else if (selectedItem is IItemDamageAble)
-                {
-                    <p>Effect: Deals @selectedItem.Value damage.</p>
-                }
-
-                <button disabled="@(selectedItem == null)" @onclick="() => Select(null)" class="item-usage">Clear Selection</button>
-
-                <button disabled="@(!canBeUsed)" @onclick="UseItemInventory" class="item-usage">Use Item</button>
-            </div>
-
-        }
-
         @foreach (Item item in game.Player.Inventory)
         {
             <button @onclick="() => Select(item)" class="items">
                 @item.Name
             </button>
+
+            @if (selectedItem != null &&
+            selectedItem == item)
+            {
+                <div id="item-stats">
+                    <h1 class="inventory-title">
+                        Item Info
+                    </h1>
+                    @if (selectedItem is Elixir)
+                    {
+                        <p>Effect: Restores HP to maximum.</p>
+                    }
+                    else if (selectedItem is IItemHealAble)
+                    {
+                        <p>Effect: Restores @selectedItem.Value HP.</p>
+                    }
+                    else if (selectedItem is IItemDamageAble)
+                    {
+                        <p>Effect: Deals @selectedItem.Value damage.</p>
+                    }
+
+                    <button disabled="@(selectedItem == null)" @onclick="() => Select(null)" class="item-usage">Clear Selection</button>
+
+                    <button disabled="@(!canBeUsed)" @onclick="UseItemInventory" class="item-usage">Use Item</button>
+                </div>
+            }
         }
 
         @if (game.Player.Inventory.Count < 1)
