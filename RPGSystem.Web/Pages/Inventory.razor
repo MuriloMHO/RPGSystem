@@ -8,18 +8,15 @@
 
     @if (CurrentSession?.CurrentGame is { } game && game.Player != null)
     {
-        @if (game.CurrentEncounter?.Status != null && 
-        (game.CurrentEncounter.Status != Coordinators.EncounterStatus.Active ||
-        game.CurrentEncounter.Status != Coordinators.EncounterStatus.Victory))
-        {
-            <a href="mainmenu">Main Menu</a>    
-        }
-
         @if (game.CurrentEncounter != null &&
             (game.CurrentEncounter.Status == Coordinators.EncounterStatus.Active ||
             game.CurrentEncounter.Status == Coordinators.EncounterStatus.Victory))
         {
             <a href="encounter">View Encounter</a>
+        }
+        else
+        {
+            <a href="mainmenu">Main Menu</a>    
         }
 
         <div id="character-profile">
