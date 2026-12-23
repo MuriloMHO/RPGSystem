@@ -39,6 +39,8 @@
                         Item Info
                     </h1>
 
+                    <p>@item.Name</p>
+
                     @if (selectedItem is Elixir)
                     {
                         <p>Effect: Restores HP to maximum.</p>
@@ -52,9 +54,9 @@
                         <p>Effetc: Deals @selectedItem.Value damage.</p>
                     }
 
-                    <button @onclick="() => Select(null)" class="item-to-buy-button">Clear Selection</button>
-
                     <button @onclick="BuyItem" class="item-to-buy-button">Buy Item</button>
+
+                    <button @onclick="() => Select(null)" class="item-to-buy-button">X</button>
             
                     @if (selectedItem != null && bought == true)
                     {
